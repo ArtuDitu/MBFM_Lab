@@ -26,7 +26,7 @@ Materiały do zajęć praktycznych z analizy danych okulograficznych (*eye-track
    > Możesz też po prostu kliknąć niebieski przycisk **Open in GitHub Codespaces** na górze tej strony.
 
 6. **Poczekaj na przygotowanie środowiska.** Przy pierwszym uruchomieniu trwa to ok. 3–5 minut: GitHub buduje kontener i instaluje pakiety. Kolejne uruchomienia zajmują kilkanaście sekund.
-7. W przeglądarce otworzy się **VS Code**. W panelu terminala zobaczysz, że w tle pobiera się zestaw danych EEG (ok. 1,6 GB). Nie czekaj na koniec – zacznij od notebooków 01, 02 lub 06, które go nie potrzebują.
+7. W przeglądarce otworzy się **VS Code**. W panelu terminala zobaczysz, że w tle pobiera się zestaw danych EEG (ok. 1,6 GB). Nie czekaj na koniec – zacznij od notebooków 01, 02, 06 lub 07, które go nie potrzebują.
 8. W panelu plików po lewej otwórz `notebooks/01_et_preprocessing.ipynb`.
 9. **Wybierz jądro (kernel):** kliknij **Select Kernel** w prawym górnym rogu notebooka → **Python Environments…** → **Python 3.10** (`/usr/local/bin/python`).
 10. **Uruchamiaj komórki** po kolei klawiszami **Shift + Enter** albo wszystkie naraz przyciskiem **Run All**.
@@ -44,18 +44,18 @@ Codespace **nie aktualizuje się sam** – gdy prowadzący doda nowy notebook, t
 3. Wpisz i zatwierdź klawiszem Enter:
 
    ```bash
-   git pull --no-edit
+   git pull --no-rebase --no-edit
    ```
 
 4. Nowe pliki pojawią się w panelu plików po lewej (np. `notebooks/06_fourier_i_filtrowanie.ipynb`).
 
-Ten sam efekt da panel **Source Control** (ikona rozgałęzienia po lewej) → **…** → **Pull**.
+**Twoje rozwiązania w innych notebookach są bezpieczne.** `git pull` dodaje tylko nowe pliki i zmienia te, które zmienił prowadzący. Jeśli jakaś Twoja zmiana miałaby zostać nadpisana, polecenie zatrzyma się z komunikatem błędu i niczego nie zmieni.
 
 <details>
 <summary><b>Coś poszło nie tak?</b></summary>
 
-* **Komunikat „Your local changes … would be overwritten by merge”** – zmieniłeś(-aś) plik, który prowadzący też zaktualizował (najczęściej `README.md`). Wpisz `git stash`, potem `git pull --no-edit`, a na koniec `git stash pop`.
-* **Pracujesz na własnym forku** i po `git pull` nadal nie widzisz nowego notebooka – wpisz `git pull --no-edit upstream main`.
+* **Komunikat „Your local changes … would be overwritten by merge”** – zmieniłeś(-aś) plik, który prowadzący też zaktualizował (najczęściej `README.md`). Wpisz `git stash`, potem `git pull --no-rebase --no-edit`, a na koniec `git stash pop`.
+* **Pracujesz na własnym forku** i po `git pull` nadal nie widzisz nowego notebooka – wpisz `git pull --no-rebase --no-edit upstream main`.
 * Jeśli nic nie pomaga, utwórz nowy codespace (pkt 3–5 powyżej). Stary pozostanie na liście na [github.com/codespaces](https://github.com/codespaces), więc nie stracisz swoich rozwiązań.
 
 </details>
@@ -97,7 +97,7 @@ Jeśli wolisz pracować w VS Code zainstalowanym na swoim komputerze (szybszy ed
 
 Notebooki 01–05 najlepiej przerabiać po kolei. Każdy kończy się podsumowaniem, **pięcioma zadaniami powtórkowymi** i literaturą. Zadania nie wprowadzają nowych metod – powtarzają kroki z notebooka – i każde kończy się jednym wynikiem do oddania: liczbą w podanym formacie albo jedną figurą.
 
-Notebook 06 jest **niezależny od pozostałych** – można go przerobić w dowolnym momencie, najlepiej przed notebookiem 03. Zamiast pięciu zadań na końcu ma **krótkie ćwiczenia w trakcie** (zwykle wystarczy zmienić jedną liczbę) i trzy zadania na koniec.
+Notebooki 06 i 07 są **niezależne od pozostałych** – można je przerobić w dowolnym momencie: 06 najlepiej przed notebookiem 03, a 07 (po 06) przed notebookiem 04. Zamiast pięciu zadań na końcu mają **krótkie ćwiczenia w trakcie** (zwykle wystarczy zmienić jedną liczbę) i trzy zadania na koniec.
 
 | Notebook | Temat | Dane | Czas |
 |---|---|---|---|
@@ -107,6 +107,7 @@ Notebook 06 jest **niezależny od pozostałych** – można go przerobić w dowo
 | [`04_eeg_erp_i_spektrum.ipynb`](notebooks/04_eeg_erp_i_spektrum.ipynb) | Potencjały wywołane i analiza czas–częstotliwość | `mne.datasets.sample` | ok. 90 min |
 | [`05_laczenie_et_eeg.ipynb`](notebooks/05_laczenie_et_eeg.ipynb) | Łączenie ET i EEG: potencjały wywołane fiksacją (FRP) | symulowane | ok. 90–120 min |
 | [`06_fourier_i_filtrowanie.ipynb`](notebooks/06_fourier_i_filtrowanie.ipynb) | Transformata Fouriera i filtrowanie sygnałów (wprowadzenie) | tworzone w kodzie | ok. 90 min |
+| [`07_czas_czestotliwosc.ipynb`](notebooks/07_czas_czestotliwosc.ipynb) | Analiza czas–częstotliwość: spektrogram i falki (wprowadzenie) | tworzone w kodzie | ok. 90 min |
 
 **01 · Wstępne przetwarzanie danych ET.** Wczytujemy surowe próbki z eye-trackera (czas, współrzędne X i Y, średnica źrenicy), sprawdzamy jakość nagrania, usuwamy mrugnięcia razem z artefaktami na ich brzegach i interpolujemy brakujące dane. Po wygładzeniu sygnału (filtr Savitzky'ego–Golaya) liczymy prędkość kątową i implementujemy krok po kroku algorytm **I-VT**, który dzieli zapis na fiksacje i sakady. Wynik weryfikujemy główną sekwencją sakad, analizą wrażliwości na próg i porównaniem z „prawdą” z symulacji.
 
@@ -120,6 +121,8 @@ Notebook 06 jest **niezależny od pozostałych** – można go przerobić w dowo
 
 **06 · Transformata Fouriera i filtrowanie.** Spokojne wprowadzenie bez matematyki i bez danych EEG. Budujemy sygnały z sinusoid, uczymy się czytać **widmo** (położenie piku = częstotliwość, wysokość = amplituda) i szukamy rytmu ukrytego w szumie. Poznajemy **częstotliwość Nyquista** i **aliasing**, a potem cztery rodzaje filtrów: **dolno-, górno-, pasmowoprzepustowy i notch**. Sprawdzamy też, że granica filtra nie jest ostra. Działanie filtrów można usłyszeć na przykładzie dźwięku. Na koniec odczytujemy **tętno z nagrania ze smartwatcha** – z widma i z wykresu w czasie.
 
+**07 · Analiza czas–częstotliwość.** Ciąg dalszy notebooka 06, także bez danych EEG. Zaczynamy od tego, że widmo **nie wie, kiedy** pojawił się rytm, i budujemy krok po kroku **spektrogram** – widma liczone w kolejnych oknach (na przykładach melodii i świergotu, które można usłyszeć). Poznajemy **kompromis czas–częstotliwość** (długość okna) i **falki Morleta** (liczba cykli). Na symulowanym EEG oglądamy **rytm alfa** przy zamkniętych i otwartych oczach, a na wielu próbach uczymy się **uśredniać moc** (a nie sygnał – aktywność wywołana i indukowana) i liczyć zmianę względem **linii bazowej**. To przygotowanie do analizy `tfr_morlet` w notebooku 04.
+
 > Notebook 04 korzysta z danych oczyszczonych w notebooku 03 (`wyniki/03_sample_eeg_oczyszczone_raw.fif`). Jeśli ich nie ma, użyje wersji zapasowej z zestawu `sample`.
 
 ---
@@ -131,7 +134,7 @@ Notebook 06 jest **niezależny od pozostałych** – można go przerobić w dowo
 ├── .devcontainer/
 │   └── devcontainer.json      # konfiguracja środowiska Codespaces (Python 3.10 + pakiety + rozszerzenia)
 ├── dane/                      # dane symulowane (opis kolumn: dane/README.md)
-├── notebooks/                 # 6 notebooków z zajęć
+├── notebooks/                 # 7 notebooków z zajęć
 ├── skrypty/
 │   ├── generuj_dane.py        # generator danych symulowanych (dla prowadzących)
 │   └── pobierz_dane_eeg.py    # pobranie zestawu mne.datasets.sample
@@ -143,7 +146,7 @@ Notebook 06 jest **niezależny od pozostałych** – można go przerobić w dowo
 ## 📊 Dane
 
 * **Dane symulowane** (notebooki 01, 02 i 05) są w katalogu `dane/`. Mają realistyczne właściwości (szum, mrugnięcia, dryf zegarów, artefakty oczne), a ponieważ zostały wygenerowane, znamy „prawdę” i możemy sprawdzić, czy nasze metody ją odtwarzają. Opis plików i kolumn: [`dane/README.md`](dane/README.md).
-* **Notebook 06** nie korzysta z plików – wszystkie sygnały (sinusoidy, szum, dźwięk, nagranie ze smartwatcha) tworzy sam w kodzie.
+* **Notebooki 06 i 07** nie korzystają z plików – wszystkie sygnały (sinusoidy, szum, dźwięk, nagranie ze smartwatcha, symulowane EEG) tworzą same w kodzie.
 * **Zestaw `sample` z MNE-Python** (notebooki 03 i 04) to prawdziwy zapis MEG/EEG ([opis zestawu](https://mne.tools/stable/documentation/datasets.html#sample)). Pobiera się automatycznie do katalogu `~/mne_data` (ok. 1,6 GB do pobrania, ok. 2,7 GB na dysku).
 
 ## 💾 Jak nie stracić swojej pracy?
