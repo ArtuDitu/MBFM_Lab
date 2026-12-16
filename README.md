@@ -11,7 +11,8 @@ Materiały do zajęć praktycznych z analizy danych okulograficznych (*eye-track
 * rozumieć, czym jest widmo sygnału (transformata Fouriera) i jak działają filtry,
 * przetwarzać sygnał EEG: filtrować, wykrywać złe kanały, usuwać artefakty metodą ICA,
 * liczyć potencjały wywołane (ERP) i analizować oscylacje w dziedzinie czas–częstotliwość,
-* łączyć oba rodzaje danych i liczyć potencjały wywołane fiksacją (FRP).
+* łączyć oba rodzaje danych i liczyć potencjały wywołane fiksacją (FRP),
+* odczytywać z EEG, co działo się w głowie badanej osoby: klasyfikatory i interfejs mózg–komputer (BCI), dekodowanie w czasie i analiza podobieństwa reprezentacji (RSA).
 
 ---
 
@@ -26,7 +27,7 @@ Materiały do zajęć praktycznych z analizy danych okulograficznych (*eye-track
    > Możesz też po prostu kliknąć niebieski przycisk **Open in GitHub Codespaces** na górze tej strony.
 
 6. **Poczekaj na przygotowanie środowiska.** Przy pierwszym uruchomieniu trwa to ok. 3–5 minut: GitHub buduje kontener i instaluje pakiety. Kolejne uruchomienia zajmują kilkanaście sekund.
-7. W przeglądarce otworzy się **VS Code**. W panelu terminala zobaczysz, że w tle pobiera się zestaw danych EEG (ok. 1,6 GB). Nie czekaj na koniec – zacznij od notebooków 01, 02, 06 lub 07, które go nie potrzebują.
+7. W przeglądarce otworzy się **VS Code**. W panelu terminala zobaczysz, że w tle pobiera się zestaw danych EEG (ok. 1,6 GB). Nie czekaj na koniec – zacznij od notebooków 01, 02, 06, 07 lub 08, które go nie potrzebują.
 8. W panelu plików po lewej otwórz `notebooks/01_et_preprocessing.ipynb`.
 9. **Wybierz jądro (kernel):** kliknij **Select Kernel** w prawym górnym rogu notebooka → **Python Environments…** → **Python 3.10** (`/usr/local/bin/python`).
 10. **Uruchamiaj komórki** po kolei klawiszami **Shift + Enter** albo wszystkie naraz przyciskiem **Run All**.
@@ -97,7 +98,7 @@ Jeśli wolisz pracować w VS Code zainstalowanym na swoim komputerze (szybszy ed
 
 Notebooki 01–05 najlepiej przerabiać po kolei. Każdy kończy się podsumowaniem, **pięcioma zadaniami powtórkowymi** i literaturą. Zadania nie wprowadzają nowych metod – powtarzają kroki z notebooka – i każde kończy się jednym wynikiem do oddania: liczbą w podanym formacie albo jedną figurą.
 
-Notebooki 06 i 07 są **niezależne od pozostałych** – można je przerobić w dowolnym momencie: 06 najlepiej przed notebookiem 03, a 07 (po 06) przed notebookiem 04. Zamiast pięciu zadań na końcu mają **krótkie ćwiczenia w trakcie** (zwykle wystarczy zmienić jedną liczbę) i trzy zadania na koniec.
+Notebooki 06, 07 i 08 są **niezależne od pozostałych** – można je przerobić w dowolnym momencie: 06 najlepiej przed notebookiem 03, 07 (po 06) przed notebookiem 04, a 08 (po 06 i 07) na koniec kursu. Zamiast pięciu zadań na końcu mają **krótkie ćwiczenia w trakcie** (zwykle wystarczy zmienić jedną liczbę) i trzy zadania na koniec.
 
 | Notebook | Temat | Dane | Czas |
 |---|---|---|---|
@@ -108,6 +109,7 @@ Notebooki 06 i 07 są **niezależne od pozostałych** – można je przerobić w
 | [`05_laczenie_et_eeg.ipynb`](notebooks/05_laczenie_et_eeg.ipynb) | Łączenie ET i EEG: potencjały wywołane fiksacją (FRP) | symulowane | ok. 90–120 min |
 | [`06_fourier_i_filtrowanie.ipynb`](notebooks/06_fourier_i_filtrowanie.ipynb) | Transformata Fouriera i filtrowanie sygnałów (wprowadzenie) | tworzone w kodzie | ok. 90 min |
 | [`07_czas_czestotliwosc.ipynb`](notebooks/07_czas_czestotliwosc.ipynb) | Analiza czas–częstotliwość: spektrogram i falki (wprowadzenie) | tworzone w kodzie | ok. 90 min |
+| [`08_dekodowanie_i_rsa.ipynb`](notebooks/08_dekodowanie_i_rsa.ipynb) | Dekodowanie EEG: uczenie maszynowe, interfejs mózg–komputer i RSA | tworzone w kodzie | ok. 90–100 min |
 
 **01 · Wstępne przetwarzanie danych ET.** Wczytujemy surowe próbki z eye-trackera (czas, współrzędne X i Y, średnica źrenicy), sprawdzamy jakość nagrania, usuwamy mrugnięcia razem z artefaktami na ich brzegach i interpolujemy brakujące dane. Po wygładzeniu sygnału (filtr Savitzky'ego–Golaya) liczymy prędkość kątową i implementujemy krok po kroku algorytm **I-VT**, który dzieli zapis na fiksacje i sakady. Wynik weryfikujemy główną sekwencją sakad, analizą wrażliwości na próg i porównaniem z „prawdą” z symulacji.
 
@@ -123,6 +125,8 @@ Notebooki 06 i 07 są **niezależne od pozostałych** – można je przerobić w
 
 **07 · Analiza czas–częstotliwość.** Ciąg dalszy notebooka 06, także bez danych EEG. Zaczynamy od tego, że widmo **nie wie, kiedy** pojawił się rytm, i budujemy krok po kroku **spektrogram** – widma liczone w kolejnych oknach (na przykładach melodii i świergotu, które można usłyszeć). Poznajemy **kompromis czas–częstotliwość** (długość okna) i **falki Morleta** (liczba cykli). Na symulowanym EEG oglądamy **rytm alfa** przy zamkniętych i otwartych oczach, a na wielu próbach uczymy się **uśredniać moc** (a nie sygnał – aktywność wywołana i indukowana) i liczyć zmianę względem **linii bazowej**. To przygotowanie do analizy `tfr_morlet` w notebooku 04.
 
+**08 · Dekodowanie EEG: uczenie maszynowe i RSA.** Łączymy narzędzia z notebooków 06 i 07 z uczeniem maszynowym (scikit-learn), także bez danych EEG. Budujemy **interfejs mózg–komputer** oparty na wyobrażeniu ruchu ręki: moc rytmu **mu** na C3 i C4 to **cechy**, a klasyfikator – najpierw własnoręczna „najbliższa średnia”, potem **LDA** – steruje kursorem. Uczymy się sprawdzać klasyfikator uczciwie (**walidacja krzyżowa**, **poziom szansy**, przeuczenie). Potem **dekodujemy w czasie**, od kiedy wzorzec na 32 elektrodach zdradza, czy osoba widzi twarz, czy dom – choć w ERP uśrednionym po elektrodach różnicy nie widać. Na koniec **analiza podobieństwa reprezentacji (RSA)**: macierze odmienności i modele pokazują, że mózg najpierw koduje jasność zdjęcia, a potem jego kategorię.
+
 > Notebook 04 korzysta z danych oczyszczonych w notebooku 03 (`wyniki/03_sample_eeg_oczyszczone_raw.fif`). Jeśli ich nie ma, użyje wersji zapasowej z zestawu `sample`.
 
 ---
@@ -134,7 +138,7 @@ Notebooki 06 i 07 są **niezależne od pozostałych** – można je przerobić w
 ├── .devcontainer/
 │   └── devcontainer.json      # konfiguracja środowiska Codespaces (Python 3.10 + pakiety + rozszerzenia)
 ├── dane/                      # dane symulowane (opis kolumn: dane/README.md)
-├── notebooks/                 # 7 notebooków z zajęć
+├── notebooks/                 # 8 notebooków z zajęć
 ├── skrypty/
 │   ├── generuj_dane.py        # generator danych symulowanych (dla prowadzących)
 │   └── pobierz_dane_eeg.py    # pobranie zestawu mne.datasets.sample
@@ -146,7 +150,7 @@ Notebooki 06 i 07 są **niezależne od pozostałych** – można je przerobić w
 ## 📊 Dane
 
 * **Dane symulowane** (notebooki 01, 02 i 05) są w katalogu `dane/`. Mają realistyczne właściwości (szum, mrugnięcia, dryf zegarów, artefakty oczne), a ponieważ zostały wygenerowane, znamy „prawdę” i możemy sprawdzić, czy nasze metody ją odtwarzają. Opis plików i kolumn: [`dane/README.md`](dane/README.md).
-* **Notebooki 06 i 07** nie korzystają z plików – wszystkie sygnały (sinusoidy, szum, dźwięk, nagranie ze smartwatcha, symulowane EEG) tworzą same w kodzie.
+* **Notebooki 06, 07 i 08** nie korzystają z plików – wszystkie sygnały (sinusoidy, szum, dźwięk, nagranie ze smartwatcha, symulowane EEG z jednej i z wielu elektrod) tworzą same w kodzie.
 * **Zestaw `sample` z MNE-Python** (notebooki 03 i 04) to prawdziwy zapis MEG/EEG ([opis zestawu](https://mne.tools/stable/documentation/datasets.html#sample)). Pobiera się automatycznie do katalogu `~/mne_data` (ok. 1,6 GB do pobrania, ok. 2,7 GB na dysku).
 
 ## 💾 Jak nie stracić swojej pracy?
